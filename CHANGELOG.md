@@ -2,6 +2,15 @@
 
 Plans for later releases are in [ROADMAP.md](ROADMAP.md).
 
+## 1.2.1 — 2026-12-26
+
+Packaging only; the library behaves exactly as in 1.2.0.
+
+- `pyproject.toml` gives the licence as `license = "Apache-2.0"`, without the licence classifier. setuptools ends its
+  support for the form used until now on 18 February 2027, and pip builds an install from a git tag with the newest
+  setuptools, so new installs of 1.2.0 and older may fail after that date. A build now needs setuptools 77.0.3 or
+  later, which pip fetches by itself.
+
 ## 1.2.0 — 2026-12-09
 
 Additive: every existing call gives the same values as 1.1.0.
