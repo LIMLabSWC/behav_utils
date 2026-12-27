@@ -5,7 +5,7 @@ that would break the public API waits for 2.0 (*Stability* in [CONTRIBUTING.md](
 upper bounds in focused hours, given only where one was made. When an item ships, it leaves this file and enters
 the [CHANGELOG](CHANGELOG.md).
 
-## 1.3: streams
+## A later 1.x: streams
 
 Recordings alongside behaviour (pupil, imaging, spikes, licks), aligned to trials. Planned as six steps on a new
 branch, about 115 h, built against the first real recording rather than in advance, so that no stream API is
@@ -55,11 +55,10 @@ across days.
 
 ## 2.0
 
-- **Project vocabulary out of `plotting.COLOURS`.** Besides generic roles (`correct`, `error`, `no_response`,
-  `mean_line`, `sem_fill`, `default`), it holds names from one study's models and phases (`BE`, `SC`, `naive`,
-  `expert`, `post_shift`, `rule_flip` and others), against the rule that the library carries no project
-  vocabulary. Removing them changes a public name, so it waits for 2.0; until then they stay and are not
-  documented.
+- **The old names in `plotting.COLOURS`.** Until 1.2 it held names from one study's models and phases (`BE`, `SC`,
+  `naive`, `expert`, `post_shift`, `rule_flip` and others). Since 1.3.0 it lists the generic roles only, and an old
+  name still gives its colour, with a `DeprecationWarning`. 2.0 removes them (`_OLD_COLOURS` in `plotting/styles.py`,
+  and the class that finds them).
 
 ## Decided against
 

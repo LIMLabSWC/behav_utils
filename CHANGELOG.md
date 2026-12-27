@@ -2,6 +2,19 @@
 
 Plans for later releases are in [ROADMAP.md](ROADMAP.md).
 
+## 1.3.0 — 2026-12-27
+
+No number changes, and every existing call still works.
+
+- `plotting.COLOURS` lists the generic roles only (`correct`, `error`, `no_response`, `mean_line`, `sem_fill`,
+  `default`). The names it held from one study's models and phases (`BE`, `SC`, `naive`, `expert`, `rule_flip` and
+  others) still give their colour, by `COLOURS[name]`, `COLOURS.get(name)` and `get_colour(name)`, with a
+  `DeprecationWarning` that says what to write instead. 2.0 removes them. A project keeps the colours of its own
+  models and phases in its own code, and passes them to a plotter as `color` or `palette`.
+- `behav_utils.data.get_preset(name, config=None)` is public: the `SessionFilter` behind a preset's name, looked up as
+  `select_sessions` does.
+- Streams have no version number in the roadmap any more, only their place in a later 1.x.
+
 ## 1.2.1 — 2026-12-26
 
 Packaging only; the library behaves exactly as in 1.2.0.

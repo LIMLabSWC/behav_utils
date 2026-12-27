@@ -309,11 +309,17 @@ def register_preset(name: str, filt: SessionFilter) -> None:
 
 def get_preset(name: str, config: Any | None = None) -> SessionFilter:
     """
-    Retrieve a preset by name: from ``config.session_presets`` if a config is
-    given and defines it, else from the process-wide registry.
+    Look up a named session filter preset, as ``select_sessions`` does.
+
+    Args:
+        name: The preset's name, e.g. 'expert'.
+        config: The ``ProjectConfig`` whose ``session_presets`` come first; None for the registered ones alone.
+
+    Returns:
+        The filter.
 
     Raises:
-        KeyError: If preset not found in either place.
+        KeyError: ``name`` is neither in ``config`` nor registered.
     """
     spec = (getattr(config, 'session_presets', None) or {}).get(name) if config is not None else None
     if isinstance(spec, dict):

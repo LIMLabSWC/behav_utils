@@ -31,6 +31,7 @@ from behav_utils.data.ops.filtering import (
 )
 from behav_utils.data.ops.selection import (
     SessionFilter,
+    get_preset,
     list_presets,
     preset_from_spec,
     register_preset,
@@ -63,7 +64,7 @@ __all__ = [
 
     # Selection (session-level)
     'select_sessions', 'SessionFilter',
-    'register_preset', 'list_presets', 'register_presets_from_config', 'preset_from_spec',
+    'register_preset', 'get_preset', 'list_presets', 'register_presets_from_config', 'preset_from_spec',
     'find_switches', 'find_blocks', 'block_before', 'block_after', 'Block',
 
     # Filtering (trial-level)

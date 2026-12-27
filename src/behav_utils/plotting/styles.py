@@ -12,6 +12,8 @@ Usage:
         plot_psychometric_curve(curve, ax=ax, color=PALETTE[i], label=label)
 """
 
+import warnings
+
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 
@@ -35,27 +37,36 @@ PALETTE = [
 ]
 
 # ── Named colours (semantic use) ─────────────────────────────────────
-COLOURS = {
-    # Models
-    'BE': '#4682B4',
-    'SC': '#FF8C00',
+# One project's names, in COLOURS until 1.2: they give their colour with a DeprecationWarning, and go in 2.0.
+_OLD_COLOURS = {
+    'BE': '#4682B4', 'SC': '#FF8C00',
+    'naive': '#E74C3C', 'expert': '#2ECC71', 'post_shift': '#F39C12', 're_adapted': '#3498DB',
+    'inference': '#3498DB', 'updating': '#E74C3C', 'unknown': '#95A5A6',
+    'distribution_shift': '#4682B4', 'rule_flip': '#FF8C00', 'range_change': '#2ECC71',
+}
 
-    # Learning phases
-    'naive':       '#E74C3C',
-    'expert':      '#2ECC71',
-    'post_shift':  '#F39C12',
-    're_adapted':  '#3498DB',
 
-    # SLDS states
-    'inference':  '#3498DB',
-    'updating':   '#E74C3C',
-    'unknown':    '#95A5A6',
+class _Colours(dict):
+    """The colour of each role; ``_OLD_COLOURS`` are still found, but neither listed nor counted."""
 
-    # Manipulation types
-    'distribution_shift': '#4682B4',
-    'rule_flip':          '#FF8C00',
-    'range_change':       '#2ECC71',
+    def _old(self, name):
+        colour = _OLD_COLOURS[name]
+        warnings.warn(f"COLOURS[{name!r}] is one project's colour and leaves behav_utils in 2.0: write {colour!r}, "
+                      'or keep your own dict of colours', DeprecationWarning, stacklevel=3)
+        return colour
 
+    def __missing__(self, name):
+        if name in _OLD_COLOURS:
+            return self._old(name)
+        raise KeyError(name)
+
+    def get(self, name, default=None):
+        if name not in self and name in _OLD_COLOURS:
+            return self._old(name)
+        return super().get(name, default)
+
+
+COLOURS = _Colours({
     # Trial outcomes
     'correct':     '#2ECC71',
     'error':       '#E74C3C',
@@ -65,7 +76,7 @@ COLOURS = {
     'mean_line':  '#2C3E50',
     'sem_fill':   '#2C3E50',
     'default':    '#4682B4',
-}
+})
 
 # =============================================================================
 # COLOURMAPS
@@ -135,6 +146,4 @@ def get_colour(index_or_name):
     """
     if isinstance(index_or_name, int):
         return PALETTE[index_or_name % len(PALETTE)]
-    if index_or_name in COLOURS:
-        return COLOURS[index_or_name]
-    return index_or_name  # passthrough hex/named colour
+    return COLOURS.get(index_or_name, index_or_name)  # a colour itself comes back unchanged

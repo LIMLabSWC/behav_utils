@@ -104,7 +104,8 @@ def entry(name: str, obj, top_level: bool) -> str:
     elif isinstance(obj, (tuple, list, frozenset)) and len(obj) <= 12 and all(isinstance(x, str) for x in obj):
         head = f'`{name} = {tuple(obj)!r}`'
     else:
-        head = f'`{name}` ({type(obj).__name__})'
+        kind = next(c.__name__ for c in type(obj).__mro__ if not c.__name__.startswith('_'))
+        head = f'`{name}` ({kind})'
     where = ' · *top level*' if top_level else ''
     text = summary(obj)
     return f'- {head}{where}' + (f' — {text}' if text else '')
